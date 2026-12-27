@@ -4,229 +4,893 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#180809">
-    <meta name="description" content="Aditya Patel — web developer and graphic designer building thoughtful digital experiences.">
-    <title>Aditya Patel — Portfolio</title>
+    <meta name="theme-color" content="#120607">
+    <meta name="csrf-token" content="{{ csrf_token }}">
+    <meta name="track-url" content="{% url 'track_event' %}">
+    <meta name="description" content="Aditya Patel — Graphic designer &amp; web developer crafting refined visual identities, posters, marketing creatives, and responsive digital experiences.">
+    <meta name="author" content="Aditya Patel">
+    <meta name="robots" content="index, follow">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Aditya Patel — Graphic Designer &amp; Web Developer">
+    <meta property="og:description" content="Portfolio of Aditya Patel: visual identity, graphic design, and responsive web development.">
+    <meta property="og:image" content="{% static 'images/og-cover.jpg' %}">
+    <meta property="og:locale" content="en_IN">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Aditya Patel — Graphic Designer &amp; Web Developer">
+    <meta name="twitter:description" content="Visual identity, graphic design, and responsive web development by Aditya Patel.">
+    <meta name="twitter:image" content="{% static 'images/og-cover.jpg' %}">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><rect width=%2264%22 height=%2264%22 rx=%2212%22 fill=%22%23120607%22/><rect x=%225%22 y=%225%22 width=%2254%22 height=%2254%22 rx=%229%22 fill=%22none%22 stroke=%22%23d98d59%22 stroke-opacity=%22.45%22 stroke-width=%221.5%22/><text x=%2232%22 y=%2242%22 text-anchor=%22middle%22 font-family=%22Georgia%22 font-style=%22italic%22 font-size=%2232%22 fill=%22%23f6ece2%22>AP</text></svg>">
+    <title>Aditya Patel — Graphic Designer &amp; Web Developer</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@1,6..96,400..700&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}?v=28">
+    <script>
+        (function () {
+            try {
+                if (window.localStorage.getItem("ap-theme") === "light") {
+                    document.documentElement.setAttribute("data-theme", "light");
+                }
+                var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+                if (!reduced && !window.sessionStorage.getItem("ap-intro-seen")) {
+                    document.documentElement.classList.add("intro-active");
+                }
+            } catch (e) {}
+        })();
+    </script>
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "Person",
+            "name": "Aditya Patel",
+            "jobTitle": "Graphic Designer and Web Developer",
+            "email": "{{ email|default:'adityapatelcse16@gmail.com' }}",
+            "address": {
+                "@type": "PostalAddress",
+                "addressLocality": "Lucknow",
+                "addressRegion": "Uttar Pradesh",
+                "addressCountry": "India"
+            }
+        }
+    </script>
 </head>
 <body>
-    <main>
+    <div class="intro-curtain" id="intro-curtain" aria-hidden="true">
+        <div class="intro-curtain-frame">
+            <span class="crop crop--tl"></span>
+            <span class="crop crop--tr"></span>
+            <span class="crop crop--bl"></span>
+            <span class="crop crop--br"></span>
+        </div>
+        <div class="intro-curtain-core">
+            <div class="intro-monogram-ring">
+                <svg class="intro-ring-svg" viewBox="0 0 120 120" aria-hidden="true">
+                    <circle cx="60" cy="60" r="56"></circle>
+                </svg>
+                <span class="intro-monogram">AP</span>
+            </div>
+            <p class="intro-wordmark">Aditya Patel</p>
+            <div class="intro-rule"><i></i></div>
+        </div>
+    </div>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <div class="scroll-progress" aria-hidden="true"></div>
+    <div class="grain-overlay" aria-hidden="true"></div>
+
+    <header class="topbar" id="topbar">
+        <div class="topbar-inner">
+            <a class="wordmark" href="#home" aria-label="Aditya Patel Home">
+                <span class="monogram" aria-hidden="true">AP</span>
+                <span class="wordmark-text">Aditya Patel</span>
+            </a>
+
+            <nav class="nav-links" id="primary-nav" aria-label="Primary navigation">
+                <a href="#services">Services</a>
+                <a href="#work">Work</a>
+                <a href="#process">Process</a>
+                <a href="#about">About</a>
+                <a class="nav-cta" href="#contact">Let's Talk <span aria-hidden="true">↗</span></a>
+            </nav>
+
+            <div class="topbar-actions">
+                <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light theme" title="Switch theme">
+                    <svg class="theme-icon theme-icon--sun" viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="12" cy="12" r="4"></circle>
+                        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+                    </svg>
+                    <svg class="theme-icon theme-icon--moon" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79Z"></path>
+                    </svg>
+                </button>
+
+                <button class="nav-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primary-nav">
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main id="main-content">
+        <!-- HERO -->
         <section class="hero" id="home">
-            <header class="topbar">
-                <a class="wordmark" href="#home">Aditya Patel</a>
-                <span class="topbar-note">Graphic designer / Web developer</span>
-            </header>
-            <h1 class="hero-title">Portfolio</h1>
-            <div class="hero-portrait">
-                <img src="{% static 'images/aditya-patel.png' %}" alt="Portrait of Aditya Patel">
+            <div class="hero-frame" aria-hidden="true">
+                <span class="crop crop--tl"></span>
+                <span class="crop crop--tr"></span>
+                <span class="crop crop--bl"></span>
+                <span class="crop crop--br"></span>
             </div>
-            <a class="availability" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=adityapatelcse16%40gmail.com">
-                <span>Available for</span>
-                <span>new projects</span>
-            </a>
-            <div class="hero-intro">
-                <p class="eyebrow">I'm Aditya Patel</p>
-                <h2>Graphic designer</h2>
-                <p class="role"> &amp; Web developer</p>
-                <p class="intro-copy">I build craft sharp visual identities that are clean, purposeful,  memorable &  fast, responsive websites.</p>
-            </div>
-            <div class="hero-specialty">
-                <p class="specialty-quote">Design that<br>tells your story</p>
-                <ul>
-                    <li>Graphic designer</li>
-                    <li>Web developer</li>
-                </ul>
-            </div>
-            <a class="scroll-cue" href="#services" aria-label="Scroll to services"><span></span></a>
-        </section>
 
-        <section class="services section-light" id="services">
-            <div class="section-heading">
-                <div class="heading-with-mark"><span class="plus">+</span><h2>What I do</h2></div>
-                <p> Graphic design and Web development, backed by hands-on Django training and practical project experience.</p>
-            </div>
-            <div class="service-grid">
-                {% for service in services %}
-                <article class="service-card">
-                    <img src="{{ service.image }}" alt="{{ service.alt }}" loading="lazy">
-                    <span class="card-number">{{ service.number }}</span>
-                    <div class="service-copy">
-                        <h3>{{ service.title }}</h3>
-                        <p>{{ service.description }}</p>
-                    </div>
-                </article>
-                {% endfor %}
-            </div>
-        </section>
+            <div class="hero-bg-type" aria-hidden="true">Design</div>
 
-        <section class="work" id="work">
-            <div class="section-heading">
-                <h2>Selected work</h2>
-                <p>A selection of graphic design and web development projects.</p>
-            </div>
-            <div class="project-category">
-                <h3>Graphic Design</h3>
-                {% if graphic_design_projects %}
-                <div class="project-grid">
-                    {% for project in graphic_design_projects %}
-                    <a class="project-card{% if project.card_style %} project-card--{{ project.card_style }}{% endif %}" href="{% if project.project_url %}{{ project.project_url }}{% else %}https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to={{ email|urlencode }}&amp;su={{ project.title|urlencode }}{% endif %}"{% if project.project_url %} target="_blank" rel="noopener noreferrer"{% endif %}>
-                        <img src="{{ project.image_url }}" alt="{{ project.image_alt }}" loading="lazy">
-                        <div class="project-copy">
-                            <h3>{{ project.title }}</h3>
-                            <p>{{ project.category }}</p>
-                        </div>
-                        <span class="project-arrow" aria-hidden="true">↗</span>
-                    </a>
-                    {% endfor %}
-                </div>
-                {% else %}
-                <p class="project-empty">Graphic design projects will be added here soon.</p>
-                {% endif %}
-            </div>
-            <div class="project-category">
-                <h3>Web Development</h3>
-                {% if web_development_projects %}
-                <div class="project-grid">
-                    {% for project in web_development_projects %}
-                    <a class="project-card{% if project.card_style %} project-card--{{ project.card_style }}{% endif %}" href="{% if project.project_url %}{{ project.project_url }}{% else %}https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to={{ email|urlencode }}&amp;su={{ project.title|urlencode }}{% endif %}"{% if project.project_url %} target="_blank" rel="noopener noreferrer"{% endif %}>
-                        <img src="{{ project.image_url }}" alt="{{ project.image_alt }}" loading="lazy">
-                        <div class="project-copy">
-                            <h3>{{ project.title }}</h3>
-                            <p>{{ project.category }}</p>
-                        </div>
-                        <span class="project-arrow" aria-hidden="true">↗</span>
-                    </a>
-                    {% endfor %}
-                </div>
-                {% else %}
-                <p class="project-empty">Web development projects will be added here soon.</p>
-                {% endif %}
-            </div>
-        </section>
-
-        <section class="process" id="process">
-            <div class="process-heading">
-                <h2>My Process</h2>
-                <p>A thoughtful approach that's tailored to each project.</p>
-            </div>
-            <div class="process-grid">
-                {% for number, title, description in process %}
-                <article class="process-step">
-                    <span>{{ number }}</span>
-                    <h3>{{ title }}</h3>
-                    <p>{{ description }}</p>
-                </article>
-                {% endfor %}
-            </div>
-        </section>
-        <section class="about" id="about">
-            <div class="about-intro">
-                <h2>About Me</h2>
-                <p>Creative & detail-oriented aspiring fresher with a background in Computer Science & Engineering, with skills in Graphic Design and Web Development. 
-                     A fast learner with practical projects and internship experience, strong communication and problem-solving skills, and the ability to work independently or as part of a team.</p>
-            </div>
-            <div class="about-grid">
-                <div class="about-column">
-                    <section class="about-block">
-                        <h3>Skills</h3>
-                        <div class="skill-groups">
-                            {% for group in skill_groups %}
-                            <div class="skill-group">
-                                <h4>{{ group.title }}</h4>
-                                <ul class="skill-list">
-                                    {% for skill in group.skills %}
-                                    <li>{{ skill }}</li>
-                                    {% endfor %}
-                                    {% for software in group.software %}
-                                    <li>{{ software }}</li>
-                                    {% endfor %}
-                                </ul>
+            <div class="hero-grid">
+                <div class="hero-copy">
+                    <h1 class="hero-title">
+                        Graphic<br>
+                        <em>Designer</em>
+                        <span class="hero-title-sub">&amp; Web Developer</span>
+                    </h1>
+                    <p class="intro-copy">
+                        I craft distinctive visual identities, sharp marketing creatives, and fast responsive websites — where editorial restraint meets purposeful execution.
+                    </p>
+                    <div class="hero-actions">
+                        <a class="btn btn--primary" href="#work">
+                            Explore selected work <span aria-hidden="true">↓</span>
+                        </a>
+                        <div class="start-project-menu" id="start-project-menu">
+                            <button
+                                class="btn btn--ghost start-project-trigger"
+                                type="button"
+                                aria-expanded="false"
+                                aria-haspopup="menu"
+                                aria-controls="start-project-dropdown"
+                            >
+                                Start a project <span class="trigger-arrow" aria-hidden="true">▾</span>
+                            </button>
+                            <div class="start-project-dropdown" id="start-project-dropdown" role="menu" hidden>
+                                <a
+                                    class="dropdown-item"
+                                    role="menuitem"
+                                    href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to={{ email|urlencode }}"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    data-track-event="contact_click"
+                                    data-track-label="Email"
+                                >
+                                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></svg>
+                                    <span>
+                                        <strong>Email</strong>
+                                        <small>{{ email }}</small>
+                                    </span>
+                                    <span class="dropdown-ext" aria-hidden="true">↗</span>
+                                </a>
+                                <a
+                                    class="dropdown-item"
+                                    role="menuitem"
+                                    href="https://wa.me/918081146683?text=Hi%20Aditya%2C%20I%27d%20like%20to%20start%20a%20project."
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    data-track-event="contact_click"
+                                    data-track-label="WhatsApp"
+                                >
+                                    <svg class="dropdown-icon--whatsapp" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2Z"></path><path class="icon-mark" d="M8.2 7.2c-.3 0-.7.1-.9.5-.3.4-1.1 1.1-1.1 2.7s1.1 3.1 1.2 3.3c.2.2 2.2 3.5 5.4 4.5 2.7.8 3.2.7 3.8.6.6-.1 1.9-.8 2.1-1.5.3-.7.3-1.3.2-1.5-.1-.1-.3-.2-.7-.4l-2.2-1.1c-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.3-.7.1-.4-.2-1.5-.6-2.8-1.8-1-.9-1.7-2-1.9-2.3-.2-.3 0-.5.1-.6l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6l-1-2.3c-.2-.5-.4-.5-.7-.5Z"></path></svg>
+                                    <span>
+                                        <strong>WhatsApp</strong>
+                                        <small>{{ phone }}</small>
+                                    </span>
+                                    <span class="dropdown-ext" aria-hidden="true">↗</span>
+                                </a>
                             </div>
-                            {% endfor %}
                         </div>
-                    </section>
-                    <section class="about-block certifications">
-                        <h3>Certifications</h3>
-                        <ul>
-                            {% for certification in certifications %}
-                            <li>{{ certification }}</li>
-                            {% endfor %}
-                        </ul>
-                    </section>
+                    </div>
                 </div>
-                <section class="about-block experience">
-                    <h3>Experience</h3>
-                    <h4>Intern — Python with Django</h4>
-                    <p class="about-meta">Techpile Technology Pvt. Ltd., Lucknow · Jun – Jul 2025</p>
-                    <p>Completed structured on-the-job training in frontend and backend development, database design, and application frameworks. Contributed to real application modules, met timelines, and collaborated with mentors and teammates.</p>
-                </section>
-                <section class="about-block education">
-                    <h3>Education</h3>
-                    {% for item in education %}
-                    <article class="education-item">
-                        <h4>{{ item.title }}</h4>
-                        <p>{{ item.institution }} <span> {{ item.years }}</span></p>
-                    </article>
-                    {% endfor %}
-                </section>
+
+                <div class="hero-visual">
+                    <figure class="portrait-frame">
+                        <div class="portrait-inner">
+                            <img src="{% static 'images/aditya-patel.png' %}" alt="Studio portrait of Aditya Patel" width="510" height="590" fetchpriority="high">
+                        </div>
+                        <figcaption class="portrait-caption">
+                            <span>Aditya Patel</span>
+                            <span>Visual &amp; Digital</span>
+                        </figcaption>
+                    </figure>
+
+                    <a class="availability-stamp" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to={{ email|urlencode }}" data-track-event="contact_click" data-track-label="Email" aria-label="Available for new projects — send an email">
+                        <svg class="stamp-ring" viewBox="0 0 120 120" aria-hidden="true">
+                            <defs>
+                                <path id="stamp-path" d="M 60, 60 m -44, 0 a 44,44 0 1,1 88,0 a 44,44 0 1,1 -88,0"></path>
+                            </defs>
+                            <text>
+                                <textPath href="#stamp-path" startOffset="0%" textLength="268" lengthAdjust="spacing">
+                                    OPEN FOR WORK • 2027 • DESIGN &amp; WEB •
+                                </textPath>
+                            </text>
+                        </svg>
+                        <span class="stamp-core" aria-hidden="true">↗</span>
+                    </a>
+                </div>
             </div>
-        </section>
-        <section class="resume" id="resume">
-            <div class="resume-copy">
-                <p class="eyebrow">A little more about my work</p>
-                <h2>My Resume</h2>
-                <p>Explore my experience, education, and skills in more detail.</p>
-            </div>
-            {% if resume_available %}
-            <a class="resume-button" href="{% static 'files/resume.pdf' %}" target="_blank" rel="noopener" aria-label="View Aditya Patel's resume PDF">
-                View resume <span aria-hidden="true">↗</span>
-            </a>
-            {% else %}
-            <p class="resume-status">Resume PDF coming soon</p>
-            {% endif %}
-        </section>
-        <section class="contact" id="contact">
-            <div class="contact-heading">
-                <h2>Let's Create Something<br><em>Beautiful</em></h2>
-                <a class="contact-availability" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to={{ email|urlencode }}">
-                    <img src="{% static 'images/aditya-patel.png' %}" alt="">
-                    <span><i></i> Currently available<br><strong>For new projects</strong></span>
+
+            <div class="hero-footer">
+                <a class="scroll-cue" href="#services" aria-label="Scroll to services">
+                    <span class="scroll-label">Scroll</span>
+                    <span class="scroll-line" aria-hidden="true"><i></i></span>
                 </a>
             </div>
-            <div class="contact-details">
-                <div class="contact-detail">
-                    <h3>Get in touch</h3>
-                    <a class="contact-link" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to={{ email|urlencode }}">
-                        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></svg>
-                        {{ email }}
-                    </a>
-                    <a class="contact-link" href="tel:+918081146683">
-                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2c0 8.84 7.16 16 16 16a2 2 0 0 0 2-2v-3l-5-2-2 3a14 14 0 0 1-6-6l3-2-2-5Z"></path></svg>
-                        {{ phone }}
-                    </a>
-                    <a class="contact-link" href="https://wa.me/918081146683" target="_blank" rel="noopener noreferrer">
-                        <svg class="contact-icon--whatsapp" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2Z"></path><path class="icon-mark" d="M8.2 7.2c-.3 0-.7.1-.9.5-.3.4-1.1 1.1-1.1 2.7s1.1 3.1 1.2 3.3c.2.2 2.2 3.5 5.4 4.5 2.7.8 3.2.7 3.8.6.6-.1 1.9-.8 2.1-1.5.3-.7.3-1.3.2-1.5-.1-.1-.3-.2-.7-.4l-2.2-1.1c-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.3-.7.1-.4-.2-1.5-.6-2.8-1.8-1-.9-1.7-2-1.9-2.3-.2-.3 0-.5.1-.6l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6l-1-2.3c-.2-.5-.4-.5-.7-.5Z"></path></svg>
-                        WhatsApp
-                    </a>
-                    <a class="contact-link" href="https://www.linkedin.com/in/adityapatel16/" target="_blank" rel="noopener noreferrer">
-                        <svg class="contact-icon--linkedin" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="3"></rect><path class="icon-mark" d="M6 9h3v10H6zm1.5-4a1.7 1.7 0 1 0 0 3.4 1.7 1.7 0 0 0 0-3.4ZM11 9h2.9v1.4h.1a3.2 3.2 0 0 1 2.9-1.6c3.1 0 3.7 2 3.7 4.6V19h-3v-5c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V19h-3V9Z"></path></svg>
-                        LinkedIn
-                    </a>
-                    <a class="contact-button" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to={{ email|urlencode }}">Let's work together</a>
+        </section>
+
+        <!-- DISCIPLINE TICKER -->
+        <div class="marquee" aria-label="Design disciplines">
+            <div class="marquee-track">
+                {% for item in capabilities %}
+                <span class="marquee-item">{{ item }}</span>
+                <span class="marquee-sep" aria-hidden="true">✦</span>
+                {% endfor %}
+                {% for item in capabilities %}
+                <span class="marquee-item" aria-hidden="true">{{ item }}</span>
+                <span class="marquee-sep" aria-hidden="true">✦</span>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- SERVICES -->
+        <section class="services section-light" id="services">
+            <div class="container">
+                <div class="section-heading section-heading--light" data-reveal>
+                    <div class="heading-group">
+                        <span class="section-index">01 / Disciplines</span>
+                        <h2>What I <em>do</em></h2>
+                    </div>
+                    <p>Graphic design and web development under one roof — uniting visual storytelling, typography, and clean code.</p>
                 </div>
-                <div class="contact-detail">
-                    <h3>Location</h3>
-                    <p>{{ location }}</p>
+
+                <div class="service-grid">
+                    {% for service in services %}
+                    <article class="service-card" data-reveal>
+                        <div class="service-media">
+                            <img src="{{ service.image }}" alt="{{ service.alt }}" loading="lazy">
+                            <span class="card-number">{{ service.number }}</span>
+                        </div>
+                        <div class="service-body">
+                            <p class="service-subtitle">{{ service.subtitle }}</p>
+                            <h3>{{ service.title }}</h3>
+                            <p class="service-desc">{{ service.description }}</p>
+                            {% if service.deliverables %}
+                            <ul class="service-tags" aria-label="{{ service.title }} deliverables">
+                                {% for tag in service.deliverables %}
+                                <li>{{ tag }}</li>
+                                {% endfor %}
+                            </ul>
+                            {% endif %}
+                        </div>
+                    </article>
+                    {% endfor %}
                 </div>
             </div>
         </section>
-        <footer class="footer">
-            <p>© {% now "Y" %} Aditya Patel</p>
-            <p>graphic designer &amp; web developer </p>
-        </footer>
+
+        <!-- SELECTED WORK -->
+        <section class="work" id="work">
+            <div class="container">
+                <div class="section-heading" data-reveal>
+                    <div class="heading-group">
+                        <span class="section-index">02 / Portfolio</span>
+                        <h2>Selected <em>work</em></h2>
+                    </div>
+                    <p>Curated graphic design concepts and web engineering projects built with clarity and craft.</p>
+                </div>
+
+                <div class="work-filters" role="tablist" aria-label="Filter projects by discipline" data-reveal>
+                    <button class="filter-btn is-active" type="button" role="tab" aria-selected="true" data-filter="all">
+                        All work <span class="filter-count">{{ total_projects|stringformat:"02d" }}</span>
+                    </button>
+                    <button class="filter-btn" type="button" role="tab" aria-selected="false" data-filter="graphic-design">
+                        Graphic design <span class="filter-count">{{ graphic_design_projects|length|stringformat:"02d" }}</span>
+                    </button>
+                    <button class="filter-btn" type="button" role="tab" aria-selected="false" data-filter="web-development">
+                        Web development <span class="filter-count">{{ web_development_projects|length|stringformat:"02d" }}</span>
+                    </button>
+                </div>
+
+                <div class="project-category" data-category="graphic-design">
+                    <div class="category-header" data-reveal>
+                        <h3>Graphic Design</h3>
+                        <span class="category-meta">Identity &amp; Visuals</span>
+                    </div>
+
+                    <!-- Client Work -->
+                    <div class="project-subgroup">
+                        <div class="subgroup-header" data-reveal>
+                            <h4>Client Work</h4>
+                            <span class="subgroup-count">{{ client_graphic_projects|length|stringformat:"02d" }}</span>
+                        </div>
+
+                        {% if client_graphic_projects %}
+                        <div class="project-grid{% if client_graphic_projects|length == 1 %} project-grid--featured{% elif client_graphic_projects|length == 2 %} project-grid--two{% endif %}">
+                            {% for project in client_graphic_projects %}
+                            <a
+                                class="project-card{% if project.card_style %} project-card--{{ project.card_style }}{% endif %}{% if client_graphic_projects|length == 1 %} project-card--featured{% endif %}"
+                                href="{% if project.project_url %}{{ project.project_url }}{% else %}{{ project.image_url }}{% endif %}"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                {% if not project.project_url %}data-modal-trigger="true" data-title="{{ project.title }}" data-category="{{ project.category }}" data-image="{{ project.image_url }}" data-alt="{{ project.image_alt }}" title="Preview {{ project.title }}"{% else %}title="Open {{ project.title }} in browser"{% endif %}
+                                data-track-event="project_click"
+                                data-project-id="{{ project.id }}"
+                                data-track-label="{{ project.title }}"
+                                aria-label="{% if project.project_url %}Open live project: {{ project.title }}{% else %}Preview {{ project.title }}{% endif %}"
+                                data-reveal
+                            >
+                                <div class="project-media">
+                                    <img src="{{ project.image_url }}" alt="{{ project.image_alt }}" loading="lazy">
+                                    <span class="project-arrow" aria-hidden="true">↗</span>
+                                </div>
+                                <div class="project-copy">
+                                    <h4>{{ project.title }}</h4>
+                                    <p>{{ project.category }}</p>
+                                </div>
+                            </a>
+                            {% endfor %}
+                        </div>
+                        {% else %}
+                        <div class="project-grid project-grid--featured">
+                            <article class="project-card project-placeholder project-placeholder--compact" data-reveal>
+                                <div class="project-placeholder-mark" aria-hidden="true">+</div>
+                                <div class="project-copy">
+                                    <h4>Client design projects</h4>
+                                    <p>Commissioned brand identities, posters &amp; social campaigns coming soon.</p>
+                                </div>
+                            </article>
+                        </div>
+                        {% endif %}
+                    </div>
+
+                    <!-- Personal Work -->
+                    <div class="project-subgroup">
+                        <div class="subgroup-header" data-reveal>
+                            <h4>Personal Work</h4>
+                            <span class="subgroup-count">{{ personal_graphic_projects|length|stringformat:"02d" }}</span>
+                        </div>
+
+                        {% if personal_graphic_projects %}
+                        <div class="project-grid{% if personal_graphic_projects|length == 1 %} project-grid--featured{% elif personal_graphic_projects|length == 2 %} project-grid--two{% endif %}">
+                            {% for project in personal_graphic_projects %}
+                            <a
+                                class="project-card{% if project.card_style %} project-card--{{ project.card_style }}{% endif %}{% if personal_graphic_projects|length == 1 %} project-card--featured{% endif %}"
+                                href="{% if project.project_url %}{{ project.project_url }}{% else %}{{ project.image_url }}{% endif %}"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                {% if not project.project_url %}data-modal-trigger="true" data-title="{{ project.title }}" data-category="{{ project.category }}" data-image="{{ project.image_url }}" data-alt="{{ project.image_alt }}" title="Preview {{ project.title }}"{% else %}title="Open {{ project.title }} in browser"{% endif %}
+                                data-track-event="project_click"
+                                data-project-id="{{ project.id }}"
+                                data-track-label="{{ project.title }}"
+                                aria-label="{% if project.project_url %}Open live project: {{ project.title }}{% else %}Preview {{ project.title }}{% endif %}"
+                                data-reveal
+                            >
+                                <div class="project-media">
+                                    <img src="{{ project.image_url }}" alt="{{ project.image_alt }}" loading="lazy">
+                                    <span class="project-arrow" aria-hidden="true">↗</span>
+                                </div>
+                                <div class="project-copy">
+                                    <h4>{{ project.title }}</h4>
+                                    <p>{{ project.category }}</p>
+                                </div>
+                            </a>
+                            {% endfor %}
+                        </div>
+                        {% else %}
+                        <div class="project-grid project-grid--featured">
+                            <article class="project-card project-placeholder project-placeholder--compact" data-reveal>
+                                <div class="project-placeholder-mark" aria-hidden="true">+</div>
+                                <div class="project-copy">
+                                    <h4>Personal design explorations</h4>
+                                    <p>Brand concepts, typography studies &amp; creative experiments coming soon.</p>
+                                </div>
+                            </article>
+                        </div>
+                        {% endif %}
+                    </div>
+
+                    <!-- Interactive Before / After Retouch Showcase -->
+                    {% if comparison %}
+                    <div class="project-subgroup">
+                        <div class="subgroup-header" data-reveal>
+                            <h4>Before &amp; After</h4>
+                            <span class="subgroup-count">Retouch</span>
+                        </div>
+
+                        <figure class="compare-card" data-reveal>
+                            <div class="compare-stage" id="compare-stage" style="--split: 52%;">
+                                <img class="compare-img compare-img--after" src="{{ comparison.after_url }}" alt="{{ comparison.alt }}" loading="lazy">
+                                <div class="compare-before-clip">
+                                    <img
+                                        class="compare-img compare-img--before{% if comparison.auto_filter %} is-raw-sim{% endif %}"
+                                        src="{{ comparison.before_url }}"
+                                        alt=""
+                                        aria-hidden="true"
+                                        loading="lazy"
+                                    >
+                                </div>
+
+                                <span class="compare-pill compare-pill--before">{{ comparison.before_label }}</span>
+                                <span class="compare-pill compare-pill--after">{{ comparison.after_label }}</span>
+
+                                <div class="compare-divider" aria-hidden="true">
+                                    <span class="compare-handle">↔</span>
+                                </div>
+
+                                <input
+                                    class="compare-range"
+                                    id="compare-range"
+                                    type="range"
+                                    min="4"
+                                    max="96"
+                                    value="52"
+                                    aria-label="Compare before and after retouching"
+                                >
+                            </div>
+                            <figcaption class="compare-caption">
+                                <div>
+                                    <h4>{{ comparison.title }}</h4>
+                                    {% if comparison.caption %}
+                                    <p>{{ comparison.caption }}</p>
+                                    {% endif %}
+                                </div>
+                                <span class="compare-hint">Drag slider ↔</span>
+                            </figcaption>
+                        </figure>
+                    </div>
+                    {% endif %}
+                </div>
+
+                <div class="project-category" data-category="web-development">
+                    <div class="category-header" data-reveal>
+                        <h3>Web Development</h3>
+                        <span class="category-meta category-meta--serif">Websites &amp; Web Apps</span>
+                    </div>
+
+                    {% if web_development_projects %}
+                    <div class="project-grid{% if web_development_projects|length == 1 %} project-grid--featured{% elif web_development_projects|length == 2 %} project-grid--two{% endif %}">
+                        {% for project in web_development_projects %}
+                        <a
+                            class="project-card{% if project.card_style %} project-card--{{ project.card_style }}{% endif %}{% if web_development_projects|length == 1 %} project-card--featured{% endif %}"
+                            href="{% if project.project_url %}{{ project.project_url }}{% else %}{{ project.image_url }}{% endif %}"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            {% if not project.project_url %}data-modal-trigger="true" data-title="{{ project.title }}" data-category="{{ project.category }}" data-image="{{ project.image_url }}" data-alt="{{ project.image_alt }}" title="Preview {{ project.title }}"{% else %}title="Open {{ project.title }} in browser"{% endif %}
+                            data-track-event="project_click"
+                            data-project-id="{{ project.id }}"
+                            data-track-label="{{ project.title }}"
+                            aria-label="{% if project.project_url %}Open live project: {{ project.title }}{% else %}Preview {{ project.title }}{% endif %}"
+                            data-reveal
+                        >
+                            <div class="project-media">
+                                <img src="{{ project.image_url }}" alt="{{ project.image_alt }}" loading="lazy">
+                                <span class="project-arrow" aria-hidden="true">↗</span>
+                            </div>
+                            <div class="project-copy">
+                                <h4>{{ project.title }}</h4>
+                                <p>{{ project.category }}</p>
+                            </div>
+                        </a>
+                        {% endfor %}
+                    </div>
+                    {% else %}
+                    <div class="project-grid project-grid--featured">
+                        <article class="project-card project-placeholder">
+                            <div class="project-placeholder-mark" aria-hidden="true">+</div>
+                            <div class="project-copy">
+                                <h4>Web development projects</h4>
+                                <p>Responsive websites · Django · Coming soon</p>
+                            </div>
+                        </article>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </section>
+
+        <!-- PROCESS -->
+        <section class="process section-surface" id="process">
+            <div class="container">
+                <div class="section-heading" data-reveal>
+                    <div class="heading-group">
+                        <span class="section-index">03 / Approach</span>
+                        <h2>My <em>process</em></h2>
+                    </div>
+                    <p>A deliberate four-step studio workflow tailored to give every brand and website a cohesive finish.</p>
+                </div>
+
+                <div class="process-grid">
+                    {% for number, title, description in process %}
+                    <article class="process-step" data-reveal>
+                        <div class="process-step-top">
+                            <span class="process-num">{{ number }}</span>
+                            <span class="process-dot" aria-hidden="true"></span>
+                        </div>
+                        <h3>{{ title }}</h3>
+                        <p>{{ description }}</p>
+                    </article>
+                    {% endfor %}
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT -->
+        <section class="about" id="about">
+            <div class="container">
+                <div class="about-layout">
+                    <div class="about-lead" data-reveal>
+                        <span class="section-index">04 / Profile</span>
+                        <h2>About <em>me</em></h2>
+                        <p class="lead-statement">
+                            Blending <em>graphic craft</em> with computer science fundamentals to build memorable brands and dependable web experiences.
+                        </p>
+                        <p class="about-bio">
+                            Creative and detail-oriented fresher with a background in Computer Science &amp; Engineering, focused on graphic design and web development. Backed by hands-on projects and internship experience, I bring visual discipline, clear communication, and strong problem-solving — equally comfortable working independently or inside a collaborative team.
+                        </p>
+
+                        <div class="about-highlight">
+                            <div>
+                                <span class="highlight-label">Based in</span>
+                                <strong>Lucknow, India</strong>
+                            </div>
+                            <div>
+                                <span class="highlight-label">Focus</span>
+                                <strong>Visual Design &amp; Web</strong>
+                            </div>
+                            <div>
+                                <span class="highlight-label">Status</span>
+                                <strong>Open to Opportunities</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="about-details">
+                        <section class="about-block" data-reveal>
+                            <div class="block-header">
+                                <h3>Capabilities &amp; Tools</h3>
+                            </div>
+                            <div class="skill-groups">
+                                {% for group in skill_groups %}
+                                <div class="skill-group">
+                                    <h4>{{ group.title }}</h4>
+                                    <p class="skill-sublabel">{{ group.skills_label }}</p>
+                                    <ul class="skill-list">
+                                        {% for skill in group.skills %}
+                                        <li>{{ skill }}</li>
+                                        {% endfor %}
+                                    </ul>
+                                    <p class="skill-sublabel">{{ group.software_label }}</p>
+                                    <ul class="skill-list skill-list--tools">
+                                        {% for software in group.software %}
+                                        <li>{{ software }}</li>
+                                        {% endfor %}
+                                    </ul>
+                                </div>
+                                {% endfor %}
+                            </div>
+                        </section>
+
+                        <div class="about-subgrid">
+                            <section class="about-block experience" data-reveal>
+                                <div class="block-header">
+                                    <h3>Experience</h3>
+                                </div>
+                                <div class="timeline">
+                                    <article class="timeline-item">
+                                        <span class="timeline-date">Nov 2026 – Present</span>
+                                        <h4>Graphic Designer</h4>
+                                        <p class="about-meta">Sipher Web Pvt. Ltd.</p>
+                                        <p class="timeline-desc">Creating visual designs, marketing creatives, social media graphics, and branded assets to support brand campaigns and communications.</p>
+                                    </article>
+                                    <article class="timeline-item">
+                                        <span class="timeline-date">Jun – Jul 2025</span>
+                                        <h4>Intern — Python with Django</h4>
+                                        <p class="about-meta">Techpile Technology Pvt. Ltd., Lucknow</p>
+                                        <p class="timeline-desc">Completed structured training in frontend and backend development, database design, and application frameworks. Contributed to real application modules, met delivery timelines, and collaborated with mentors and teammates.</p>
+                                    </article>
+                                </div>
+
+                                <div class="block-header block-header--spaced">
+                                    <h3>Certifications</h3>
+                                </div>
+                                <ul class="cert-list">
+                                    {% for certification in certifications %}
+                                    <li>
+                                        <span class="cert-mark" aria-hidden="true">✦</span>
+                                        <span>{{ certification }}</span>
+                                    </li>
+                                    {% endfor %}
+                                </ul>
+                            </section>
+
+                            <section class="about-block education" data-reveal>
+                                <div class="block-header">
+                                    <h3>Education</h3>
+                                </div>
+                                <div class="timeline">
+                                    {% for item in education %}
+                                    <article class="timeline-item">
+                                        <span class="timeline-date">{{ item.years }}</span>
+                                        <h4>{{ item.title }}</h4>
+                                        <p class="about-meta">{{ item.institution }}</p>
+                                    </article>
+                                    {% endfor %}
+                                </div>
+                            </section>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- RESUME BAND -->
+        <section class="resume section-light" id="resume">
+            <div class="container resume-inner" data-reveal>
+                <div class="resume-copy">
+                    <span class="section-index">05 / Dossier</span>
+                    <h2>Curriculum <em>Vitae</em></h2>
+                    <p>Explore my complete experience, technical toolkit, education, and certifications in a single printable sheet.</p>
+                </div>
+                {% if resume_available %}
+                <a class="btn btn--dark" href="{% static 'files/resume.pdf' %}?v=2" target="_blank" rel="noopener" data-track-event="resume_open" data-track-label="Resume PDF" aria-label="View Aditya Patel's resume PDF">
+                    View resume PDF <span aria-hidden="true">↗</span>
+                </a>
+                {% else %}
+                <p class="resume-status">Resume PDF coming soon</p>
+                {% endif %}
+            </div>
+        </section>
+
+        <!-- CLIENT REVIEWS -->
+        <section class="reviews" id="reviews">
+            <div class="container">
+                <div class="section-heading" data-reveal>
+                    <div class="heading-group">
+                        <span class="section-index">06 / Reviews</span>
+                        <h2>Client <em>reviews</em></h2>
+                    </div>
+                    <p>Kind words from clients, collaborators, and mentors I've worked with on design and web projects.</p>
+                </div>
+
+                {% if reviews %}
+                <div class="reviews-grid{% if reviews|length == 1 %} reviews-grid--single{% elif reviews|length == 2 %} reviews-grid--two{% endif %}">
+                    {% for review in reviews %}
+                    <article class="review-card" data-reveal>
+                        <div class="review-top">
+                            <div class="review-stars" aria-label="{{ review.rating }} out of 5 stars">
+                                {% for _ in "12345" %}
+                                <span class="{% if forloop.counter <= review.rating %}is-filled{% endif %}" aria-hidden="true">★</span>
+                                {% endfor %}
+                            </div>
+                            {% if review.project_label %}
+                            <span class="review-tag">{{ review.project_label }}</span>
+                            {% endif %}
+                        </div>
+
+                        <blockquote class="review-quote">“{{ review.quote }}”</blockquote>
+
+                        <footer class="review-footer">
+                            <div class="review-avatar" aria-hidden="true">{{ review.client_name|slice:":1"|upper }}</div>
+                            <div class="review-author">
+                                <strong>{{ review.client_name }}</strong>
+                                {% if review.role_or_company %}
+                                <span>{{ review.role_or_company }}</span>
+                                {% endif %}
+                            </div>
+                        </footer>
+                    </article>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <div class="review-empty" data-reveal>
+                    <span class="review-empty-mark" aria-hidden="true">“</span>
+                    <h3>Client feedback coming soon</h3>
+                    <p>Worked with me on a design or web project? I'd love to feature your review here.</p>
+                    <a class="btn btn--ghost" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to={{ email|urlencode }}&amp;su=Portfolio%20Review" target="_blank" rel="noopener noreferrer" data-track-event="contact_click" data-track-label="Email">
+                        Share feedback <span aria-hidden="true">↗</span>
+                    </a>
+                </div>
+                {% endif %}
+            </div>
+        </section>
+
+        <!-- CLIENT FAQ -->
+        <section class="faq section-surface" id="faq">
+            <div class="container faq-layout">
+                <div class="faq-lead" data-reveal>
+                    <span class="section-index">07 / Questions</span>
+                    <h2>Frequently <em>asked</em></h2>
+                    <p>Quick answers about timelines, deliverables, revisions, and starting a project together.</p>
+                </div>
+
+                <div class="faq-list" data-reveal>
+                    {% for item in faqs %}
+                    <div class="faq-item">
+                        <button
+                            class="faq-trigger"
+                            type="button"
+                            aria-expanded="false"
+                            aria-controls="faq-panel-{{ forloop.counter }}"
+                            id="faq-trigger-{{ forloop.counter }}"
+                        >
+                            <span>{{ item.question }}</span>
+                            <span class="faq-icon" aria-hidden="true">+</span>
+                        </button>
+                        <div
+                            class="faq-panel"
+                            id="faq-panel-{{ forloop.counter }}"
+                            role="region"
+                            aria-labelledby="faq-trigger-{{ forloop.counter }}"
+                            hidden
+                        >
+                            <div class="faq-answer">
+                                <p>{{ item.answer }}</p>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT -->
+        <section class="contact" id="contact">
+            <div class="container">
+                <div class="contact-top" data-reveal>
+                    <div class="contact-heading">
+                        <span class="section-index">08 / Contact</span>
+                        <h2>Let's create something<br><em>remarkable.</em></h2>
+                    </div>
+
+                    <a class="contact-availability" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to={{ email|urlencode }}" data-track-event="contact_click" data-track-label="Email">
+                        <img src="{% static 'images/aditya-patel.png' %}" alt="" width="44" height="44">
+                        <span>
+                            <i class="status-dot" aria-hidden="true"></i> Currently available
+                            <strong>For new projects &amp; roles</strong>
+                        </span>
+                    </a>
+                </div>
+
+                <div class="contact-layout" data-reveal>
+                    <div class="contact-grid">
+                        <div class="contact-primary">
+                            <p class="contact-label">Direct inquiry</p>
+                            <a class="contact-email-display" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to={{ email|urlencode }}" data-track-event="contact_click" data-track-label="Email">
+                                {{ email }}
+                            </a>
+                            <div class="contact-cta-row">
+                                <a class="btn btn--primary" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to={{ email|urlencode }}" data-track-event="contact_click" data-track-label="Email">
+                                    Send an email <span aria-hidden="true">↗</span>
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="contact-channels">
+                            <p class="contact-label">Connect</p>
+                            <a class="contact-link" href="tel:+918081146683" data-track-event="contact_click" data-track-label="Phone">
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2c0 8.84 7.16 16 16 16a2 2 0 0 0 2-2v-3l-5-2-2 3a14 14 0 0 1-6-6l3-2-2-5Z"></path></svg>
+                                <span>{{ phone }}</span>
+                            </a>
+                            <a class="contact-link" href="https://wa.me/918081146683" target="_blank" rel="noopener noreferrer" data-track-event="contact_click" data-track-label="WhatsApp">
+                                <svg class="contact-icon--whatsapp" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2Z"></path><path class="icon-mark" d="M8.2 7.2c-.3 0-.7.1-.9.5-.3.4-1.1 1.1-1.1 2.7s1.1 3.1 1.2 3.3c.2.2 2.2 3.5 5.4 4.5 2.7.8 3.2.7 3.8.6.6-.1 1.9-.8 2.1-1.5.3-.7.3-1.3.2-1.5-.1-.1-.3-.2-.7-.4l-2.2-1.1c-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.3-.7.1-.4-.2-1.5-.6-2.8-1.8-1-.9-1.7-2-1.9-2.3-.2-.3 0-.5.1-.6l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6l-1-2.3c-.2-.5-.4-.5-.7-.5Z"></path></svg>
+                                <span>WhatsApp</span>
+                            </a>
+                            <a class="contact-link" href="https://www.linkedin.com/in/adityapatel16/" target="_blank" rel="noopener noreferrer" data-track-event="contact_click" data-track-label="LinkedIn">
+                                <svg class="contact-icon--linkedin" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="3"></rect><path class="icon-mark" d="M6 9h3v10H6zm1.5-4a1.7 1.7 0 1 0 0 3.4 1.7 1.7 0 0 0 0-3.4ZM11 9h2.9v1.4h.1a3.2 3.2 0 0 1 2.9-1.6c3.1 0 3.7 2 3.7 4.6V19h-3v-5c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V19h-3V9Z"></path></svg>
+                                <span>LinkedIn</span>
+                            </a>
+                        </div>
+
+                        <div class="contact-location">
+                            <p class="contact-label">Location</p>
+                            <p class="location-text">{{ location }}</p>
+                            <p class="location-note">Available for remote collaborations worldwide.</p>
+                        </div>
+                    </div>
+
+                    <form class="inquiry-form" id="inquiry-form" method="post" action="{% url 'submit_inquiry' %}" novalidate>
+                        {% csrf_token %}
+                        <p class="contact-label">Send a project brief</p>
+
+                        <div class="inquiry-honeypot" aria-hidden="true">
+                            {{ inquiry_form.website }}
+                        </div>
+
+                        <div class="inquiry-row">
+                            <div class="inquiry-field">
+                                <label for="{{ inquiry_form.name.id_for_label }}">{{ inquiry_form.name.label }}</label>
+                                {{ inquiry_form.name }}
+                                <span class="inquiry-error" data-error-for="name"></span>
+                            </div>
+                            <div class="inquiry-field">
+                                <label for="{{ inquiry_form.email.id_for_label }}">{{ inquiry_form.email.label }}</label>
+                                {{ inquiry_form.email }}
+                                <span class="inquiry-error" data-error-for="email"></span>
+                            </div>
+                        </div>
+
+                        <div class="inquiry-field">
+                            <label for="{{ inquiry_form.project_type.id_for_label }}">{{ inquiry_form.project_type.label }}</label>
+                            {{ inquiry_form.project_type }}
+                            <span class="inquiry-error" data-error-for="project_type"></span>
+                        </div>
+
+                        <div class="inquiry-field">
+                            <label for="{{ inquiry_form.message.id_for_label }}">{{ inquiry_form.message.label }}</label>
+                            {{ inquiry_form.message }}
+                            <span class="inquiry-error" data-error-for="message"></span>
+                        </div>
+
+                        <div class="inquiry-status" id="inquiry-status" role="status" aria-live="polite" hidden></div>
+
+                        <button class="btn btn--primary inquiry-submit" type="submit">
+                            <span class="submit-label">Send inquiry</span> <span aria-hidden="true">→</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
     </main>
+
+    <footer class="footer">
+        <div class="container footer-inner">
+            <div class="footer-meta">
+                <p class="footer-brand">© 2027 Aditya Patel — Graphic Designer &amp; Web Developer</p>
+                <p class="footer-clock">
+                    <span class="clock-dot" aria-hidden="true"></span>
+                    Lucknow, IN &nbsp;·&nbsp; <span id="ist-clock">--:-- IST</span>
+                </p>
+            </div>
+            <div class="footer-links">
+                <a href="#work">Work</a>
+                <a href="#about">About</a>
+                <a href="#contact">Contact</a>
+                <a class="back-to-top" href="#home">Back to top <span aria-hidden="true">↑</span></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- PROJECT VIEWER MODAL -->
+    <div class="modal" id="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+        <div class="modal-backdrop" data-modal-close></div>
+        <div class="modal-panel">
+            <button class="modal-close" type="button" aria-label="Close project preview" data-modal-close>✕</button>
+            <div class="modal-media">
+                <img id="modal-image" src="" alt="">
+            </div>
+            <div class="modal-bar">
+                <div class="modal-bar-copy">
+                    <h3 id="modal-title"></h3>
+                    <p class="modal-category" id="modal-category"></p>
+                </div>
+                <a class="modal-open-link" id="modal-open-link" href="" target="_blank" rel="noopener noreferrer">
+                    Open full view <span aria-hidden="true">↗</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="custom-cursor" id="custom-cursor" aria-hidden="true">
+        <span class="custom-cursor-label" id="custom-cursor-label"></span>
+    </div>
+
+    <!-- Minimal editorial chapter rail (desktop wide screens) -->
+    <nav class="chapter-rail" id="chapter-rail" aria-label="Page sections">
+        <a href="#home" data-label="Intro" aria-label="Jump to Intro"><i></i></a>
+        <a href="#services" data-label="Services" aria-label="Jump to Services"><i></i></a>
+        <a href="#work" data-label="Work" aria-label="Jump to Work"><i></i></a>
+        <a href="#process" data-label="Process" aria-label="Jump to Process"><i></i></a>
+        <a href="#about" data-label="About" aria-label="Jump to About"><i></i></a>
+        <a href="#resume" data-label="Resume" aria-label="Jump to Resume"><i></i></a>
+        <a href="#reviews" data-label="Reviews" aria-label="Jump to Reviews"><i></i></a>
+        <a href="#faq" data-label="FAQ" aria-label="Jump to FAQ"><i></i></a>
+        <a href="#contact" data-label="Contact" aria-label="Jump to Contact"><i></i></a>
+    </nav>
+
+    <button class="floating-top" id="floating-top" type="button" aria-label="Back to top" title="Back to top" hidden>↑</button>
+
+    <script src="{% static 'js/main.js' %}?v=13" defer></script>
 </body>
 </html>

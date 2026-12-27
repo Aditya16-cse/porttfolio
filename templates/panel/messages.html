@@ -1,0 +1,80 @@
+{% extends "panel/base.html" %}
+{% block title %}Messages — Portfolio Panel{% endblock %}
+
+{% block content %}
+<main class="panel-main">
+    <div class="panel-container">
+        <div class="panel-top">
+            <div>
+                <p class="panel-eyebrow">Private Inbox</p>
+                <h1 class="panel-title">Project <em>Messages</em></h1>
+                <p class="panel-subtitle">Inquiries submitted through your portfolio contact form land securely here.</p>
+            </div>
+        </div>
+
+        {% if messages %}
+        <div class="alerts">
+            {% for message in messages %}
+            <div class="alert alert--{{ message.tags }}">{{ message }}</div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <section class="stats-grid stats-grid--two" aria-label="Inbox summary">
+            <div class="stat-card">
+                <span class="stat-label">Total Inquiries</span>
+                <strong class="stat-value">{{ total_messages }}</strong>
+            </div>
+            <div class="stat-card">
+                <span class="stat-label">Unread Messages</span>
+                <strong class="stat-value">{{ unread_count }}</strong>
+            </div>
+        </section>
+
+        <section class="surface-card" aria-label="All messages">
+            {% if inquiries %}
+            <div class="project-list">
+                {% for item in inquiries %}
+                <article class="msg-row{% if not item.is_read %} is-unread{% endif %}">
+                    <div class="msg-body">
+                        <div class="msg-top">
+                            <strong>{{ item.name }}</strong>
+                            <a class="msg-email" href="mailto:{{ item.email }}">{{ item.email }}</a>
+                            <span class="pill {% if not item.is_read %}pill--live{% else %}pill--preview{% endif %}">
+                                {% if not item.is_read %}New{% else %}Read{% endif %}
+                            </span>
+                            <span class="review-row-tag">{{ item.project_type }}</span>
+                        </div>
+                        <p class="msg-text">{{ item.message|linebreaksbr }}</p>
+                        <time class="msg-time" datetime="{{ item.created_at|date:'c' }}">
+                            {{ item.created_at|date:"d M Y, H:i" }}
+                        </time>
+                    </div>
+
+                    <div class="row-actions msg-actions">
+                        <a class="btn btn--primary btn--sm" href="mailto:{{ item.email }}?subject=Re:%20{{ item.project_type|urlencode }}">Reply ↗</a>
+                        <form method="post" action="{% url 'panel_message_toggle_read' item.pk %}">
+                            {% csrf_token %}
+                            <button class="btn btn--ghost btn--sm" type="submit">
+                                {% if item.is_read %}Mark unread{% else %}Mark read{% endif %}
+                            </button>
+                        </form>
+                        <form method="post" action="{% url 'panel_message_delete' item.pk %}" onsubmit="return confirm('Delete this inquiry permanently?');">
+                            {% csrf_token %}
+                            <button class="btn btn--danger btn--sm" type="submit">Delete</button>
+                        </form>
+                    </div>
+                </article>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="empty-state">
+                <h3>Inbox is empty</h3>
+                <p>When visitors submit the project brief form on your portfolio, their messages will appear here.</p>
+                <a class="btn btn--ghost" href="{% url 'home' %}#contact" target="_blank" rel="noopener noreferrer">Preview contact form ↗</a>
+            </div>
+            {% endif %}
+        </section>
+    </div>
+</main>
+{% endblock %}

@@ -1,0 +1,90 @@
+{% extends "panel/base.html" %}
+{% block title %}Before / After — Portfolio Panel{% endblock %}
+
+{% block content %}
+<main class="panel-main">
+    <div class="panel-container">
+        <div class="panel-top">
+            <div>
+                <p class="panel-eyebrow">Retouch Showcase</p>
+                <h1 class="panel-title">Before &amp; <em>After</em></h1>
+                <p class="panel-subtitle">Replace the default comparison with your own real Photoshop before/after exports anytime.</p>
+            </div>
+            <a class="btn btn--ghost btn--sm" href="{% url 'panel_dashboard' %}">← Back to projects</a>
+        </div>
+
+        {% if messages %}
+        <div class="alerts">
+            {% for message in messages %}
+            <div class="alert alert--{{ message.tags }}">{{ message }}</div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <form class="form-card" method="post" novalidate style="max-width: 720px;">
+            {% csrf_token %}
+
+            <div class="field">
+                <label for="{{ form.title.id_for_label }}">{{ form.title.label }}</label>
+                {{ form.title }}
+                {% if form.title.errors %}<ul class="field-errors">{% for e in form.title.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+            </div>
+
+            <div class="field">
+                <label for="{{ form.caption.id_for_label }}">{{ form.caption.label }}</label>
+                {{ form.caption }}
+                {% if form.caption.errors %}<ul class="field-errors">{% for e in form.caption.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+            </div>
+
+            <div class="field">
+                <label for="{{ form.after_image_url.id_for_label }}">{{ form.after_image_url.label }}</label>
+                {{ form.after_image_url }}
+                <span class="field-help">Paste the URL of your final edited / graded image.</span>
+                {% if form.after_image_url.errors %}<ul class="field-errors">{% for e in form.after_image_url.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+            </div>
+
+            <div class="field">
+                <label for="{{ form.before_image_url.id_for_label }}">{{ form.before_image_url.label }}</label>
+                {{ form.before_image_url }}
+                <span class="field-help">Optional — leave blank to auto-show a flat ungraded raw preview from the final image.</span>
+                {% if form.before_image_url.errors %}<ul class="field-errors">{% for e in form.before_image_url.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+            </div>
+
+            <div class="field">
+                <label for="{{ form.image_alt.id_for_label }}">{{ form.image_alt.label }}</label>
+                {{ form.image_alt }}
+                {% if form.image_alt.errors %}<ul class="field-errors">{% for e in form.image_alt.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+            </div>
+
+            <div class="field-row">
+                <div class="field">
+                    <label for="{{ form.before_label.id_for_label }}">{{ form.before_label.label }}</label>
+                    {{ form.before_label }}
+                </div>
+                <div class="field">
+                    <label for="{{ form.after_label.id_for_label }}">{{ form.after_label.label }}</label>
+                    {{ form.after_label }}
+                </div>
+            </div>
+
+            <div class="field-row">
+                <div class="field">
+                    <label for="{{ form.display_order.id_for_label }}">{{ form.display_order.label }}</label>
+                    {{ form.display_order }}
+                </div>
+                <div class="field field--checkbox">
+                    <label class="checkbox-label" for="{{ form.is_visible.id_for_label }}">
+                        {{ form.is_visible }}
+                        <span>{{ form.is_visible.label }}</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button class="btn btn--primary" type="submit">Save showcase</button>
+                <a class="btn btn--ghost" href="{% url 'panel_dashboard' %}">Cancel</a>
+            </div>
+        </form>
+    </div>
+</main>
+{% endblock %}

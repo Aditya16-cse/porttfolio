@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#120607">
+    <title>Something Went Wrong — Aditya Patel</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@1,6..96,500&family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            min-height: 100svh;
+            display: grid;
+            place-items: center;
+            padding: 24px;
+            background: radial-gradient(ellipse 60% 50% at 50% 40%, rgba(122, 42, 34, 0.28), transparent 68%), #120607;
+            color: #f6ece2;
+            font-family: "DM Sans", sans-serif;
+            text-align: center;
+        }
+        .card {
+            max-width: 480px;
+            padding: 44px 32px;
+            border-radius: 10px;
+            border: 1px solid rgba(217, 141, 89, 0.3);
+            background: rgba(27, 9, 11, 0.72);
+        }
+        .code {
+            margin: 0 0 6px;
+            font-family: "Bodoni Moda", Georgia, serif;
+            font-style: italic;
+            font-size: clamp(4rem, 12vw, 6rem);
+            line-height: 1;
+            color: #e8b082;
+        }
+        h1 {
+            margin: 0 0 12px;
+            font-family: "Playfair Display", Georgia, serif;
+            font-weight: 500;
+            font-size: 1.8rem;
+        }
+        p {
+            margin: 0 0 28px;
+            color: #c8b2a5;
+            font-size: 15px;
+            line-height: 1.65;
+        }
+        a {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 13px 26px;
+            border-radius: 999px;
+            background: #f6ece2;
+            color: #120607;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+        a:hover { background: #d98d59; }
+    </style>
+</head>
+<body>
+    <main class="card">
+        <p class="code">500</p>
+        <h1>Temporary server issue</h1>
+        <p>Something unexpected happened on our side. Please try again in a moment or return to the homepage.</p>
+        <a href="/">← Back to portfolio</a>
+    </main>
+</body>
+</html>

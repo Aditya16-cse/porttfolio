@@ -1,0 +1,89 @@
+{% extends "panel/base.html" %}
+{% block title %}Reviews — Portfolio Panel{% endblock %}
+
+{% block content %}
+<main class="panel-main">
+    <div class="panel-container">
+        <div class="panel-top">
+            <div>
+                <p class="panel-eyebrow">Social Proof</p>
+                <h1 class="panel-title">Client <em>Reviews</em></h1>
+                <p class="panel-subtitle">Add, edit, or hide client and mentor feedback displayed on your portfolio.</p>
+            </div>
+            <a class="btn btn--primary" href="{% url 'panel_review_create' %}">
+                + Add review
+            </a>
+        </div>
+
+        {% if messages %}
+        <div class="alerts">
+            {% for message in messages %}
+            <div class="alert alert--{{ message.tags }}">{{ message }}</div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <section class="stats-grid stats-grid--two" aria-label="Reviews summary">
+            <div class="stat-card">
+                <span class="stat-label">Total Reviews</span>
+                <strong class="stat-value">{{ total_reviews }}</strong>
+            </div>
+            <div class="stat-card">
+                <span class="stat-label">Visible on Site</span>
+                <strong class="stat-value">{{ visible_reviews }}</strong>
+            </div>
+        </section>
+
+        <section class="surface-card" aria-label="All reviews">
+            {% if reviews %}
+            <div class="project-list">
+                {% for review in reviews %}
+                <article class="review-row">
+                    <div class="review-row-body">
+                        <div class="review-row-top">
+                            <strong>{{ review.client_name }}</strong>
+                            {% if review.role_or_company %}
+                            <span class="review-row-role">· {{ review.role_or_company }}</span>
+                            {% endif %}
+                            <span class="review-row-stars" aria-label="{{ review.rating }} out of 5 stars">
+                                {% for _ in "12345" %}
+                                <span class="{% if forloop.counter <= review.rating %}is-filled{% endif %}">★</span>
+                                {% endfor %}
+                            </span>
+                            <span class="project-order">#{{ review.display_order }}</span>
+                        </div>
+                        <p class="review-row-quote">“{{ review.quote }}”</p>
+                        {% if review.project_label %}
+                        <span class="review-row-tag">{{ review.project_label }}</span>
+                        {% endif %}
+                    </div>
+
+                    <div class="project-status">
+                        {% if review.is_visible %}
+                        <span class="pill pill--live">Visible</span>
+                        {% else %}
+                        <span class="pill pill--preview">Hidden</span>
+                        {% endif %}
+                    </div>
+
+                    <div class="row-actions">
+                        <a class="btn btn--ghost btn--sm" href="{% url 'panel_review_edit' review.pk %}">Edit</a>
+                        <form method="post" action="{% url 'panel_review_delete' review.pk %}" onsubmit="return confirm('Delete this review permanently?');">
+                            {% csrf_token %}
+                            <button class="btn btn--danger btn--sm" type="submit">Delete</button>
+                        </form>
+                    </div>
+                </article>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="empty-state">
+                <h3>No reviews yet</h3>
+                <p>Add genuine feedback from clients or mentors to build trust on your portfolio.</p>
+                <a class="btn btn--primary" href="{% url 'panel_review_create' %}">+ Add first review</a>
+            </div>
+            {% endif %}
+        </section>
+    </div>
+</main>
+{% endblock %}

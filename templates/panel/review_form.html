@@ -1,0 +1,88 @@
+{% extends "panel/base.html" %}
+{% block title %}{% if is_edit %}Edit Review{% else %}Add Review{% endif %} — Portfolio Panel{% endblock %}
+
+{% block content %}
+<main class="panel-main">
+    <div class="panel-container">
+        <div class="panel-top">
+            <div>
+                <p class="panel-eyebrow">{% if is_edit %}Editing Review{% else %}New Review{% endif %}</p>
+                <h1 class="panel-title">{% if is_edit %}Edit <em>Review</em>{% else %}Add <em>Review</em>{% endif %}</h1>
+                <p class="panel-subtitle">Visible reviews appear automatically in the Client Reviews section.</p>
+            </div>
+            <a class="btn btn--ghost btn--sm" href="{{ cancel_url }}">← Back to reviews</a>
+        </div>
+
+        {% if form.non_field_errors %}
+        <div class="alerts">
+            {% for error in form.non_field_errors %}
+            <div class="alert alert--error">{{ error }}</div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <form class="form-card" method="post" novalidate style="max-width: 720px;">
+            {% csrf_token %}
+
+            <div class="field-row">
+                <div class="field">
+                    <label for="{{ form.client_name.id_for_label }}">{{ form.client_name.label }}</label>
+                    {{ form.client_name }}
+                    {% if form.client_name.errors %}<ul class="field-errors">{% for e in form.client_name.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+                </div>
+
+                <div class="field">
+                    <label for="{{ form.role_or_company.id_for_label }}">{{ form.role_or_company.label }}</label>
+                    {{ form.role_or_company }}
+                    {% if form.role_or_company.help_text %}<span class="field-help">{{ form.role_or_company.help_text }}</span>{% endif %}
+                    {% if form.role_or_company.errors %}<ul class="field-errors">{% for e in form.role_or_company.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+                </div>
+            </div>
+
+            <div class="field">
+                <label for="{{ form.quote.id_for_label }}">{{ form.quote.label }}</label>
+                {{ form.quote }}
+                {% if form.quote.errors %}<ul class="field-errors">{% for e in form.quote.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+            </div>
+
+            <div class="field-row">
+                <div class="field">
+                    <label for="{{ form.rating.id_for_label }}">{{ form.rating.label }}</label>
+                    {{ form.rating }}
+                    {% if form.rating.errors %}<ul class="field-errors">{% for e in form.rating.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+                </div>
+
+                <div class="field">
+                    <label for="{{ form.project_label.id_for_label }}">{{ form.project_label.label }}</label>
+                    {{ form.project_label }}
+                    {% if form.project_label.help_text %}<span class="field-help">{{ form.project_label.help_text }}</span>{% endif %}
+                    {% if form.project_label.errors %}<ul class="field-errors">{% for e in form.project_label.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+                </div>
+            </div>
+
+            <div class="field-row">
+                <div class="field">
+                    <label for="{{ form.display_order.id_for_label }}">{{ form.display_order.label }}</label>
+                    {{ form.display_order }}
+                    {% if form.display_order.help_text %}<span class="field-help">{{ form.display_order.help_text }}</span>{% endif %}
+                    {% if form.display_order.errors %}<ul class="field-errors">{% for e in form.display_order.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+                </div>
+
+                <div class="field field--checkbox">
+                    <label class="checkbox-label" for="{{ form.is_visible.id_for_label }}">
+                        {{ form.is_visible }}
+                        <span>{{ form.is_visible.label }}</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button class="btn btn--primary" type="submit">
+                    {% if is_edit %}Save changes{% else %}Publish review{% endif %}
+                </button>
+                <a class="btn btn--ghost" href="{{ cancel_url }}">Cancel</a>
+            </div>
+        </form>
+    </div>
+</main>
+{% endblock %}

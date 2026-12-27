@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: aditya-patel-portfolio
+    runtime: python
+    plan: free
+    buildCommand: "bash build.sh"
+    startCommand: "gunicorn portfolio.wsgi:application --bind 0.0.0.0:$PORT --workers 2"
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.9
+      - key: DEBUG
+        value: "False"
+      - key: SECRET_KEY
+        generateValue: true
+      - key: WEB_CONCURRENCY
+        value: "2"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: aditya-portfolio-db
+          property: connectionString
+
+databases:
+  - name: aditya-portfolio-db
+    plan: free

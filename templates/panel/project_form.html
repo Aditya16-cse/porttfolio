@@ -1,0 +1,141 @@
+{% extends "panel/base.html" %}
+{% block title %}{% if is_edit %}Edit Project{% else %}Add Project{% endif %} — Portfolio Panel{% endblock %}
+
+{% block content %}
+<main class="panel-main">
+    <div class="panel-container">
+        <div class="panel-top">
+            <div>
+                <p class="panel-eyebrow">{% if is_edit %}Editing Project{% else %}New Entry{% endif %}</p>
+                <h1 class="panel-title">{% if is_edit %}Edit <em>Project</em>{% else %}Add <em>Project</em>{% endif %}</h1>
+                <p class="panel-subtitle">Changes appear immediately on your public portfolio once saved.</p>
+            </div>
+            <a class="btn btn--ghost btn--sm" href="{{ cancel_url }}">← Back to projects</a>
+        </div>
+
+        {% if form.non_field_errors %}
+        <div class="alerts">
+            {% for error in form.non_field_errors %}
+            <div class="alert alert--error">{{ error }}</div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <div class="form-layout">
+            <form class="form-card" method="post" novalidate>
+                {% csrf_token %}
+
+                <div class="field">
+                    <label for="{{ form.title.id_for_label }}">{{ form.title.label }}</label>
+                    {{ form.title }}
+                    {% if form.title.errors %}<ul class="field-errors">{% for e in form.title.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+                </div>
+
+                <div class="field-row">
+                    <div class="field">
+                        <label for="{{ form.project_type.id_for_label }}">{{ form.project_type.label }}</label>
+                        {{ form.project_type }}
+                        {% if form.project_type.errors %}<ul class="field-errors">{% for e in form.project_type.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+                    </div>
+
+                    <div class="field">
+                        <label for="{{ form.work_scope.id_for_label }}">{{ form.work_scope.label }}</label>
+                        {{ form.work_scope }}
+                        {% if form.work_scope.help_text %}<span class="field-help">{{ form.work_scope.help_text }}</span>{% endif %}
+                        {% if form.work_scope.errors %}<ul class="field-errors">{% for e in form.work_scope.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+                    </div>
+                </div>
+
+                <div class="field-row">
+                    <div class="field">
+                        <label for="{{ form.display_order.id_for_label }}">{{ form.display_order.label }}</label>
+                        {{ form.display_order }}
+                        {% if form.display_order.help_text %}<span class="field-help">{{ form.display_order.help_text }}</span>{% endif %}
+                        {% if form.display_order.errors %}<ul class="field-errors">{% for e in form.display_order.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+                    </div>
+
+                    <div class="field">
+                        <label for="{{ form.card_style.id_for_label }}">{{ form.card_style.label }}</label>
+                        {{ form.card_style }}
+                        {% if form.card_style.errors %}<ul class="field-errors">{% for e in form.card_style.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="{{ form.category.id_for_label }}">{{ form.category.label }}</label>
+                    {{ form.category }}
+                    {% if form.category.help_text %}<span class="field-help">{{ form.category.help_text }}</span>{% endif %}
+                    {% if form.category.errors %}<ul class="field-errors">{% for e in form.category.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+                </div>
+
+                <div class="field">
+                    <label for="{{ form.image_url.id_for_label }}">{{ form.image_url.label }}</label>
+                    {{ form.image_url }}
+                    {% if form.image_url.help_text %}<span class="field-help">{{ form.image_url.help_text }}</span>{% endif %}
+                    {% if form.image_url.errors %}<ul class="field-errors">{% for e in form.image_url.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+                </div>
+
+                <div class="field">
+                    <label for="{{ form.image_alt.id_for_label }}">{{ form.image_alt.label }}</label>
+                    {{ form.image_alt }}
+                    {% if form.image_alt.errors %}<ul class="field-errors">{% for e in form.image_alt.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+                </div>
+
+                <div class="field">
+                    <label for="{{ form.project_url.id_for_label }}">{{ form.project_url.label }}</label>
+                    {{ form.project_url }}
+                    {% if form.project_url.help_text %}<span class="field-help">{{ form.project_url.help_text }}</span>{% endif %}
+                    {% if form.project_url.errors %}<ul class="field-errors">{% for e in form.project_url.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+                </div>
+
+                <div class="form-actions">
+                    <button class="btn btn--primary" type="submit">
+                        {% if is_edit %}Save changes{% else %}Publish project{% endif %}
+                    </button>
+                    <a class="btn btn--ghost" href="{{ cancel_url }}">Cancel</a>
+                </div>
+            </form>
+
+            <aside class="preview-card" aria-label="Thumbnail preview">
+                <span class="stat-label">Live Thumbnail Preview</span>
+                <div class="preview-frame">
+                    <img id="live-preview-img" src="{{ form.image_url.value|default:'' }}" alt="Preview"{% if not form.image_url.value %} hidden{% endif %}>
+                    <span id="live-preview-empty"{% if form.image_url.value %} hidden{% endif %}>Paste an image URL to preview the thumbnail here.</span>
+                </div>
+            </aside>
+        </div>
+    </div>
+</main>
+
+<script>
+(() => {
+    const input = document.getElementById("{{ form.image_url.id_for_label }}");
+    const img = document.getElementById("live-preview-img");
+    const empty = document.getElementById("live-preview-empty");
+    if (!input || !img || !empty) return;
+
+    const update = () => {
+        const val = input.value.trim();
+        if (val && /^https?:\/\//i.test(val)) {
+            img.src = val;
+            img.hidden = false;
+            empty.hidden = true;
+        } else {
+            img.hidden = true;
+            empty.hidden = false;
+        }
+    };
+
+    img.addEventListener("error", () => {
+        img.hidden = true;
+        empty.textContent = "Could not load image from this URL.";
+        empty.hidden = false;
+    });
+
+    input.addEventListener("input", () => {
+        empty.textContent = "Paste an image URL to preview the thumbnail here.";
+        update();
+    });
+})();
+</script>
+{% endblock %}

@@ -1,0 +1,166 @@
+{% extends "panel/base.html" %}
+{% block title %}Analytics — Portfolio Panel{% endblock %}
+
+{% block content %}
+<main class="panel-main">
+    <div class="panel-container">
+        <div class="panel-top">
+            <div>
+                <p class="panel-eyebrow">Privacy-Friendly Insights</p>
+                <h1 class="panel-title">Portfolio <em>Analytics</em></h1>
+                <p class="panel-subtitle">Zero cookies, zero third-party trackers, and your own admin visits are automatically excluded.</p>
+            </div>
+            <form method="post" action="{% url 'panel_analytics_reset' %}" onsubmit="return confirm('Reset all recorded analytics data?');">
+                {% csrf_token %}
+                <button class="btn btn--danger btn--sm" type="submit">Reset data</button>
+            </form>
+        </div>
+
+        {% if messages %}
+        <div class="alerts">
+            {% for message in messages %}
+            <div class="alert alert--{{ message.tags }}">{{ message }}</div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <section class="stats-grid" aria-label="Key metrics">
+            <div class="stat-card">
+                <span class="stat-label">Total Visits</span>
+                <strong class="stat-value">{{ total_visits }}</strong>
+                <span class="stat-meta">{{ visits_7d }} last 7d &nbsp;·&nbsp; {{ visits_30d }} last 30d</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-label">Project Clicks</span>
+                <strong class="stat-value">{{ total_project_clicks }}</strong>
+                <span class="stat-meta">
+                    {% if top_project %}Top: {{ top_project.project.title|truncatechars:22 }}{% else %}No clicks yet{% endif %}
+                </span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-label">Resume Opens</span>
+                <strong class="stat-value">{{ total_resume_opens }}</strong>
+                <span class="stat-meta">PDF downloads &amp; views</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-label">Contact Clicks</span>
+                <strong class="stat-value">{{ total_contact_clicks }}</strong>
+                <span class="stat-meta">Email, WhatsApp, LinkedIn &amp; Phone</span>
+            </div>
+        </section>
+
+        <section class="analytics-card" aria-label="Visits over last 14 days">
+            <div class="analytics-card-head">
+                <div>
+                    <span class="stat-label">Trend</span>
+                    <h2>Daily visits (last 14 days)</h2>
+                </div>
+                <span class="pill pill--preview">No cookies</span>
+            </div>
+
+            <div class="bar-chart" role="img" aria-label="Daily portfolio visits bar chart for the last 14 days">
+                {% for day in daily_series %}
+                <div class="bar-col" title="{{ day.date_label }}: {{ day.count }} visit{{ day.count|pluralize }}">
+                    <span class="bar-count">{{ day.count }}</span>
+                    <div class="bar-track">
+                        <div class="bar-fill{% if day.is_today %} is-today{% endif %}" style="height: {% if day.count > 0 %}{{ day.pct }}{% else %}2{% endif %}%;"></div>
+                    </div>
+                    <span class="bar-label{% if day.is_today %} is-today{% endif %}">{{ day.short_label }}</span>
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+
+        <div class="analytics-grid">
+            <section class="analytics-card" aria-label="Most clicked projects">
+                <div class="analytics-card-head">
+                    <div>
+                        <span class="stat-label">Engagement</span>
+                        <h2>Most-clicked projects</h2>
+                    </div>
+                </div>
+
+                {% if projects_by_clicks %}
+                <div class="rank-list">
+                    {% for item in projects_by_clicks %}
+                    <div class="rank-row">
+                        <div class="rank-thumb">
+                            <img src="{{ item.project.image_url }}" alt="{{ item.project.image_alt }}" loading="lazy">
+                        </div>
+                        <div class="rank-info">
+                            <div class="rank-head">
+                                <strong>{{ item.project.title }}</strong>
+                                <span class="rank-count">{{ item.clicks }} click{{ item.clicks|pluralize }}</span>
+                            </div>
+                            <span class="rank-sub">{{ item.project.get_project_type_display }}</span>
+                            <div class="rank-bar">
+                                <div class="rank-bar-fill" style="width: {{ item.pct }}%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <p class="analytics-empty">Add projects to start tracking clicks.</p>
+                {% endif %}
+            </section>
+
+            <section class="analytics-card" aria-label="Contact channel breakdown">
+                <div class="analytics-card-head">
+                    <div>
+                        <span class="stat-label">Inquiries</span>
+                        <h2>Contact channels</h2>
+                    </div>
+                </div>
+
+                {% if contact_channels %}
+                <div class="channel-list">
+                    {% for ch in contact_channels %}
+                    <div class="channel-row">
+                        <div class="rank-head">
+                            <strong>{{ ch.name }}</strong>
+                            <span class="rank-count">{{ ch.count }}</span>
+                        </div>
+                        <div class="rank-bar">
+                            <div class="rank-bar-fill" style="width: {{ ch.pct }}%;"></div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <p class="analytics-empty">No contact clicks recorded yet.</p>
+                {% endif %}
+            </section>
+        </div>
+
+        <section class="analytics-card" aria-label="Recent activity">
+            <div class="analytics-card-head">
+                <div>
+                    <span class="stat-label">Live Log</span>
+                    <h2>Recent activity</h2>
+                </div>
+            </div>
+
+            {% if recent_events %}
+            <div class="activity-list">
+                {% for ev in recent_events %}
+                <div class="activity-row">
+                    <span class="pill {% if ev.event_type == 'project_click' or ev.event_type == 'resume_open' or ev.event_type == 'contact_click' %}pill--live{% else %}pill--preview{% endif %}">
+                        {{ ev.get_event_type_display }}
+                    </span>
+                    <span class="activity-label">
+                        {% if ev.label %}{{ ev.label }}{% elif ev.project %}{{ ev.project.title }}{% else %}Homepage{% endif %}
+                    </span>
+                    <time class="activity-time" datetime="{{ ev.created_at|date:'c' }}">
+                        {{ ev.created_at|date:"d M Y, H:i" }}
+                    </time>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <p class="analytics-empty">No activity yet. Visits and clicks from real visitors will appear here automatically.</p>
+            {% endif %}
+        </section>
+    </div>
+</main>
+{% endblock %}

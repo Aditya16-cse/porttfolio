@@ -1,0 +1,42 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="theme-color" content="#120607">
+    <title>{% block title %}Admin Panel — Aditya Patel{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/panel.css' %}?v=4">
+</head>
+<body>
+    {% block chrome %}
+    <header class="panel-header">
+        <div class="panel-container panel-header-inner">
+            <a class="panel-brand" href="{% url 'panel_dashboard' %}">
+                <span class="panel-monogram" aria-hidden="true">AP</span>
+                <span>Portfolio Panel</span>
+            </a>
+            <nav class="panel-nav" aria-label="Panel navigation">
+                <a class="panel-nav-link{% if active_nav == 'projects' %} is-active{% endif %}" href="{% url 'panel_dashboard' %}">Projects</a>
+                <a class="panel-nav-link{% if active_nav == 'reviews' %} is-active{% endif %}" href="{% url 'panel_reviews' %}">Reviews</a>
+                <a class="panel-nav-link{% if active_nav == 'messages' %} is-active{% endif %}" href="{% url 'panel_messages' %}">
+                    Messages{% if unread_count %}<span class="nav-badge">{{ unread_count }}</span>{% endif %}
+                </a>
+                <a class="panel-nav-link{% if active_nav == 'analytics' %} is-active{% endif %}" href="{% url 'panel_analytics' %}">Analytics</a>
+                <a class="panel-nav-link panel-nav-link--site" href="{% url 'home' %}" target="_blank" rel="noopener noreferrer">View Site ↗</a>
+                <form method="post" action="{% url 'panel_logout' %}">
+                    {% csrf_token %}
+                    <button class="btn btn--ghost btn--sm" type="submit">Log out</button>
+                </form>
+            </nav>
+        </div>
+    </header>
+    {% endblock %}
+
+    {% block content %}{% endblock %}
+</body>
+</html>

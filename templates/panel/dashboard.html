@@ -1,0 +1,97 @@
+{% extends "panel/base.html" %}
+{% block title %}Projects — Portfolio Panel{% endblock %}
+
+{% block content %}
+<main class="panel-main">
+    <div class="panel-container">
+        <div class="panel-top">
+            <div>
+                <p class="panel-eyebrow">Private Dashboard</p>
+                <h1 class="panel-title">Manage <em>Projects</em></h1>
+                <p class="panel-subtitle">Add hosted links so projects open directly in the browser, or leave blank for image preview.</p>
+            </div>
+            <div class="panel-top-actions">
+                <a class="btn btn--ghost btn--sm" href="{% url 'panel_before_after' %}">Before / After</a>
+                <a class="btn btn--primary" href="{% url 'panel_project_create' %}">
+                    + Add project
+                </a>
+            </div>
+        </div>
+
+        {% if messages %}
+        <div class="alerts">
+            {% for message in messages %}
+            <div class="alert alert--{{ message.tags }}">{{ message }}</div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <section class="stats-grid stats-grid--five" aria-label="Portfolio summary">
+            <div class="stat-card">
+                <span class="stat-label">Total Projects</span>
+                <strong class="stat-value">{{ total_count }}</strong>
+            </div>
+            <div class="stat-card">
+                <span class="stat-label">Graphic Design</span>
+                <strong class="stat-value">{{ graphic_count }}</strong>
+            </div>
+            <div class="stat-card">
+                <span class="stat-label">Web Development</span>
+                <strong class="stat-value">{{ web_count }}</strong>
+            </div>
+            <div class="stat-card">
+                <span class="stat-label">Live Hosted</span>
+                <strong class="stat-value">{{ hosted_count }}</strong>
+            </div>
+            <a class="stat-card stat-card--link" href="{% url 'panel_analytics' %}">
+                <span class="stat-label">Total Visits ↗</span>
+                <strong class="stat-value">{{ total_visits }}</strong>
+            </a>
+        </section>
+
+        <section class="surface-card" aria-label="All projects">
+            {% if projects %}
+            <div class="project-list">
+                {% for project in projects %}
+                <article class="project-row">
+                    <div class="project-thumb">
+                        <img src="{{ project.image_url }}" alt="{{ project.image_alt }}" loading="lazy">
+                    </div>
+
+                    <div class="project-info">
+                        <h3>{{ project.title }}</h3>
+                        <p class="project-meta">
+                            {{ project.get_project_type_display }}{% if project.project_type == "graphic-design" %} ({{ project.get_work_scope_display }}){% endif %} &nbsp;·&nbsp; {{ project.category }}
+                            <span class="project-order">#{{ project.display_order }}</span>
+                        </p>
+                    </div>
+
+                    <div class="project-status">
+                        {% if project.project_url %}
+                        <a class="pill pill--live" href="{{ project.project_url }}" target="_blank" rel="noopener noreferrer">Live ↗</a>
+                        {% else %}
+                        <span class="pill pill--preview">Preview only</span>
+                        {% endif %}
+                    </div>
+
+                    <div class="row-actions">
+                        <a class="btn btn--ghost btn--sm" href="{% url 'panel_project_edit' project.pk %}">Edit</a>
+                        <form method="post" action="{% url 'panel_project_delete' project.pk %}" onsubmit="return confirm('Delete this project permanently?');">
+                            {% csrf_token %}
+                            <button class="btn btn--danger btn--sm" type="submit">Delete</button>
+                        </form>
+                    </div>
+                </article>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="empty-state">
+                <h3>No projects yet</h3>
+                <p>Add your first graphic design or web development project to show it on your portfolio.</p>
+                <a class="btn btn--primary" href="{% url 'panel_project_create' %}">+ Add first project</a>
+            </div>
+            {% endif %}
+        </section>
+    </div>
+</main>
+{% endblock %}
